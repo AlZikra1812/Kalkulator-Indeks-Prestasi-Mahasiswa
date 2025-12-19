@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rekomendasi</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3ede7;
+}
+.container{
+  width:90%;
+  max-width:900px;
+  margin:30px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+h1,h2{color:#6b4f2d}
+.rekom{
+  background:#f7efe5;
+  border-left:6px solid #8b5e34;
+  padding:10px;
+  margin:10px 0;
+}
+a{
+  display:inline-block;
+  margin-top:20px;
+  background:#8b5e34;
+  color:#fff;
+  padding:8px 15px;
+  border-radius:6px;
+  text-decoration:none;
+}
+a:hover{background:#6b4f2d}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Rekomendasi AI Akademik</h1>
+
+<p><b>Nama:</b> <%= data.nama %></p>
+<p><b>NIM:</b> <%= data.nim %></p>
+<p><b>IPK:</b> <%= data.ipk.toFixed(2) %></p>
+
+<h2>Hasil Analisis</h2>
+
+<% rekomendasi.forEach(r => { %>
+  <div class="rekom"><%= r %></div>
+<% }) %>
+
+<a href="/result">⬅ Kembali ke Hasil</a>
+
+</div>
+</body>
+</html>

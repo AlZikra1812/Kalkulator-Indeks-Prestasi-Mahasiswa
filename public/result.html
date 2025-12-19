@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hasil IP</title>
+
+<style>
+body{font-family:Arial;background:#f3ede7;}
+.container{
+  width:700px;
+  margin:50px auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:center;
+}
+h2{color:#8b5e3c;}
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  background:#8b5e3c;
+  color:white;
+  border:none;
+  border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Hasil Perhitungan Nilai</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mata Kuliah</th>
+        <th>SKS</th>
+        <th>Nilai Akhir</th>
+        <th>Bobot</th>
+      </tr>
+    </thead>
+    <tbody id="data"></tbody>
+  </table>
+
+  <h3 id="ip"></h3>
+
+  <a href="/nilai"><button>Input Ulang</button></a>
+</div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("hasilIP"));
+const tbody = document.getElementById("data");
+
+data.hasil.forEach(m => {
+  tbody.innerHTML += `
+    <tr>
+      <td>${m.nama}</td>
+      <td>${m.sks}</td>
+      <td>${m.nilai}</td>
+      <td>${m.bobot}</td>
+    </tr>
+  `;
+});
+
+document.getElementById("ip").innerText =
+  "Indeks Prestasi Semester: " + data.ip;
+</script>
+
+</body>
+</html>

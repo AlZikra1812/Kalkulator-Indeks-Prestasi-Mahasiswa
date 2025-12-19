@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Keterangan Aplikasi</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3ede7;
+  margin:0;
+}
+.container{
+  width:90%;
+  max-width:1000px;
+  margin:30px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+}
+h1,h2,h3{
+  color:#6b4f2d;
+}
+p,li{
+  line-height:1.6;
+}
+.box{
+  background:#f8f2eb;
+  padding:15px;
+  border-left:5px solid #8b5e34;
+  margin:15px 0;
+}
+a,button{
+  background:#8b5e34;
+  color:#fff;
+  padding:8px 14px;
+  text-decoration:none;
+  border-radius:6px;
+  display:inline-block;
+}
+a:hover,button:hover{
+  background:#6b4f2d;
+}
+.footer-btn{
+  margin-top:30px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Keterangan Aplikasi</h1>
+
+  <h2>📌 Tentang Aplikasi</h2>
+  <p>
+    <b>Kalkulator Indeks Prestasi Mahasiswa</b> adalah aplikasi berbasis web
+    yang digunakan untuk menghitung nilai akhir setiap mata kuliah,
+    Indeks Prestasi (IP) tiap semester, serta Indeks Prestasi Kumulatif (IPK)
+    berdasarkan komponen penilaian yang dimasukkan oleh pengguna.
+  </p>
+
+  <h2>⚙️ Alur Penggunaan</h2>
+  <ol>
+    <li>Pengguna mengisi <b>Nama</b> dan <b>NIM</b></li>
+    <li>Menambahkan semester</li>
+    <li>Dalam setiap semester, pengguna dapat menambahkan beberapa mata kuliah</li>
+    <li>Setiap mata kuliah memiliki SKS dan beberapa komponen nilai</li>
+    <li>Komponen nilai (tugas, UTS, UAS, dll) dapat ditambah dan dihapus</li>
+    <li>Sistem menghitung nilai akhir, IP semester, dan IPK</li>
+  </ol>
+
+  <h2>📘 Rumus yang Digunakan</h2>
+
+  <div class="box">
+    <h3>1️⃣ Nilai Akhir Mata Kuliah</h3>
+    <p><b>Rumus:</b></p>
+    <p>
+      Nilai Akhir = (Nilai₁ × Bobot₁) + (Nilai₂ × Bobot₂) + ...
+    </p>
+    <p><b>Penjelasan:</b></p>
+    <ul>
+      <li>Nilai diambil dari setiap komponen (0–100)</li>
+      <li>Bobot diinput dalam persen (%)</li>
+      <li>Total bobot sebaiknya = 100%</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>2️⃣ Konversi Nilai ke Bobot IP</h3>
+    <p><b>Contoh konversi:</b></p>
+    <ul>
+      <li>85 – 100 → 4.00</li>
+      <li>75 – 84 → 3.50</li>
+      <li>65 – 74 → 3.00</li>
+      <li>55 – 64 → 2.50</li>
+      <li>45 – 54 → 2.00</li>
+      <li>&lt; 45 → 0</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>3️⃣ Indeks Prestasi (IP) Semester</h3>
+    <p><b>Rumus:</b></p>
+    <p>
+      IP = (Σ (Bobot IP × SKS)) ÷ (Σ SKS)
+    </p>
+    <p><b>Penjelasan:</b></p>
+    <ul>
+      <li>Bobot IP diperoleh dari nilai akhir mata kuliah</li>
+      <li>SKS diinput sesuai mata kuliah</li>
+      <li>Dihitung per semester</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>4️⃣ Indeks Prestasi Kumulatif (IPK)</h3>
+    <p><b>Rumus:</b></p>
+    <p>
+      IPK = (Σ (Bobot IP × SKS) seluruh semester) ÷ (Σ SKS seluruh semester)
+    </p>
+    <p><b>Penjelasan:</b></p>
+    <ul>
+      <li>Menggabungkan seluruh semester</li>
+      <li>Semakin tinggi IPK, semakin baik prestasi akademik</li>
+    </ul>
+  </div>
+
+  <h2>🎯 Tujuan Aplikasi</h2>
+  <ul>
+    <li>Membantu mahasiswa menghitung IP dan IPK dengan fleksibel</li>
+    <li>Memberikan simulasi perhitungan nilai</li>
+    <li>Memudahkan evaluasi prestasi akademik</li>
+  </ul>
+
+  <div class="footer-btn">
+    <a href="/">⬅ Kembali ke Home</a>
+  </div>
+</div>
+
+</body>
+</html>

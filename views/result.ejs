@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hasil Perhitungan IP</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3ede7;
+  margin:0;
+}
+.container{
+  width:95%;
+  max-width:1100px;
+  margin:30px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+h1,h2,h3{color:#6b4f2d}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+th,td{
+  border:1px solid #cbb89d;
+  padding:8px;
+  text-align:center;
+}
+th{
+  background:#e7d8c6;
+}
+.semester-box{
+  border:2px solid #cbb89d;
+  padding:15px;
+  margin-top:20px;
+  border-radius:8px;
+}
+.rekomendasi{
+  margin-top:20px;
+  padding:15px;
+  background:#f7efe6;
+  border-left:6px solid #8b5e34;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Hasil Perhitungan Indeks Prestasi</h1>
+
+<p><strong>Nama:</strong> <%= data.nama %></p>
+<p><strong>NIM:</strong> <%= data.nim %></p>
+
+<hr>
+
+<%
+/* ===============================
+   FUNGSI KONVERSI NILAI → MUTU
+================================ */
+function nilaiKeMutu(nilai){
+  if(nilai >= 85) return 4.00;
+  if(nilai >= 80) return 3.75;
+  if(nilai >= 75) return 3.50;
+  if(nilai >= 70) return 3.00;
+  if(nilai >= 65) return 2.75;
+  if(nilai >= 60) return 2.50;
+  if(nilai >= 55) return 2.00;
+  if(nilai >= 40) return 1.00;
+  return 0.00;
+}
+
+let totalSksAll = 0;
+let totalMutuAll = 0;
+let chartLabel = [];
+let chartData = [];
+%>
+
+<% data.semester.forEach(s => { %>
+<div class="semester-box">
+  <h2>Semester <%= s.semester %></h2>
+
+  <table>
+    <tr>
+      <th>Mata Kuliah</th>
+      <th>SKS</th>
+      <th>Nilai Akhir</th>
+      <th>Angka Mutu</th>
+      <th>IP Matkul</th>
+    </tr>
+
+    <%
+    let totalSksSemester = 0;
+    let totalMutuSemester = 0;
+    %>
+
+    <% s.matkul.forEach(m => { %>
+      <%
+      let nilaiAkhir = 0;
+      let totalBobot = 0;
+
+      m.komponen.forEach(k=>{
+        nilaiAkhir += k.nilai * (k.bobot / 100);
+        totalBobot += k.bobot;
+      });
+
+      let mutu = nilaiKeMutu(nilaiAkhir);
+      let ipMatkul = mutu * m.sks;
+
+      totalSksSemester += m.sks;
+      totalMutuSemester += ipMatkul;
+      %>
+
+      <tr>
+        <td><%= m.nama %></td>
+        <td><%= m.sks %></td>
+        <td><%= nilaiAkhir.toFixed(2) %></td>
+        <td><%= mutu.toFixed(2) %></td>
+        <td><%= ipMatkul.toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <%
+  let ipSemester = totalMutuSemester / totalSksSemester;
+  chartLabel.push("Semester " + s.semester);
+  chartData.push(ipSemester.toFixed(2));
+
+  totalSksAll += totalSksSemester;
+  totalMutuAll += totalMutuSemester;
+  %>
+
+  <h3>IP Semester <%= s.semester %> : <%= ipSemester.toFixed(2) %></h3>
+</div>
+<% }) %>
+
+<hr>
+
+<%
+let ipk = totalMutuAll / totalSksAll;
+%>
+
+<h2>IPK Keseluruhan: <%= ipk.toFixed(2) %></h2>
+
+<!-- ================= GRAFIK ================= -->
+<canvas id="ipChart" height="120"></canvas>
+
+<script>
+const ctx = document.getElementById('ipChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: <%- JSON.stringify(chartLabel) %>,
+    datasets: [{
+      label: 'IP Semester',
+      data: <%- JSON.stringify(chartData) %>,
+      backgroundColor: '#8b5e34'
+    }]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 4
+      }
+    }
+  }
+});
+</script>
+
+<!-- ================= REKOMENDASI AI ================= -->
+<div class="rekomendasi">
+<h3>📌 Rekomendasi</h3>
+
+<% if(ipk >= 3.75){ %>
+<p>Prestasi akademik Anda <strong>sangat baik</strong>. Pertahankan konsistensi belajar dan pertimbangkan mengikuti program prestasi atau penelitian.</p>
+<% } else if(ipk >= 3.0){ %>
+<p>Prestasi akademik Anda <strong>sangat baik</strong>. Tingkatkan performa dengan memperbaiki mata kuliah yang bernilai B agar IPK semakin optimal.</p>
+<% } else if(ipk >= 2.5){ %>
+<p>Prestasi akademik Anda <strong>cukup baik</strong>. Fokus meningkatkan manajemen waktu dan memperbaiki nilai komponen dengan bobot besar.</p>
+<% } else { %>
+<p>Prestasi akademik Anda <strong>perlu ditingkatkan</strong>. Disarankan untuk melakukan evaluasi metode belajar dan konsultasi dengan dosen pembimbing.</p>
+<% } %>
+
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Indeks Prestasi Mahasiswa</title>
+
+<style>
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg,#6f4e37,#8b5e3c);
+    margin:0;
+}
+.container{
+    width:900px;
+    margin:40px auto;
+    background:#fffaf5;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+.hidden{display:none}
+
+h1,h2,h3{color:#6f4e37}
+hr{
+    border:none;
+    height:2px;
+    background:#6f4e37;
+    margin:20px 0;
+}
+
+button{
+    padding:8px 16px;
+    border:none;
+    border-radius:8px;
+    background:#6f4e37;
+    color:white;
+    cursor:pointer;
+}
+button:hover{background:#5a3d2b}
+
+.back{background:#999}
+.back:hover{background:#777}
+
+.semester{
+    border-left:5px solid #6f4e37;
+    background:#fff;
+    padding:15px;
+    margin-top:20px;
+    border-radius:8px;
+}
+.matkul{
+    border:1px solid #ccc;
+    padding:15px;
+    margin-top:15px;
+    border-radius:8px;
+    background:#faf7f3;
+}
+.komponen p{margin:5px 0}
+.hapus{
+    color:red;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+th{
+    background:#6f4e37;
+    color:white;
+    padding:8px;
+}
+td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+
+.hasil{
+    background:#f1e6db;
+    padding:10px;
+    margin-top:10px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.home{text-align:center}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="container home" id="home">
+    <h1>Kalkulator Indeks Prestasi Mahasiswa</h1>
+    <hr>
+    <p><b>Bagas Dwi Prasetyo</b> | 2510312012</p>
+    <p><b>Fauzi Alzikra</b> | 2510312041</p>
+    <p><b>Thoriq Mu'ammar Majid</b> | 2510312008</p>
+    <hr>
+    <button onclick="keInput()">Lanjut</button>
+</div>
+
+<!-- INPUT -->
+<div class="container hidden" id="input">
+    <button class="back" onclick="keHome()">Kembali</button>
+    <h2>Input Nilai Mahasiswa</h2>
+
+    <div id="daftarSemester"></div>
+
+    <hr>
+    <h2>IP Semester</h2>
+    <p id="hasilIP" class="hasil">IP: 0.00</p>
+</div>
+
+<script>
+const home = document.getElementById("home");
+const input = document.getElementById("input");
+const daftarSemester = document.getElementById("daftarSemester");
+
+function keInput(){
+    home.classList.add("hidden");
+    input.classList.remove("hidden");
+
+    if(daftarSemester.children.length === 0){
+        buatSemester();
+    }
+}
+function keHome(){
+    input.classList.add("hidden");
+    home.classList.remove("hidden");
+}
+
+function buatSemester(){
+    let div = document.createElement("div");
+    div.className = "semester";
+    div.innerHTML = `
+        <h3>Semester</h3>
+        <button onclick="tambahMatkul(this)">Tambah Mata Kuliah</button>
+        <div class="listMatkul"></div>
+    `;
+    daftarSemester.appendChild(div);
+}
+
+function tambahMatkul(btn){
+    let div = document.createElement("div");
+    div.className = "matkul";
+    div.innerHTML = `
+        <h4>Mata Kuliah <span class="hapus" onclick="hapusMatkul(this)">❌</span></h4>
+        <p>Nama: <input class="namaMatkul"></p>
+        <p>SKS: <input type="number" class="sks" min="1"></p>
+
+        <div class="komponen"></div>
+        <button onclick="tambahKomponen(this)">Tambah Komponen</button>
+        <button onclick="hitungNilai(this)">Hitung Nilai</button>
+
+        <table>
+            <tr><th>Komponen</th><th>Nilai</th><th>Bobot (%)</th></tr>
+            <tbody></tbody>
+        </table>
+
+        <p class="hasil"></p>
+    `;
+    btn.nextElementSibling.appendChild(div);
+}
+
+function hapusMatkul(btn){
+    btn.closest(".matkul").remove();
+    hitungIP();
+}
+
+function tambahKomponen(btn){
+    let p = document.createElement("p");
+    p.innerHTML = `
+        <select class="nama">
+            <option value="">-- Pilih Komponen --</option>
+            <option>Tugas</option>
+            <option>UTS</option>
+            <option>UAS</option>
+            <option>Quiz</option>
+            <option>Keaktifan</option>
+            <option>Projek</option>
+            <option>Absensi</option>
+        </select>
+        Nilai: <input type="number" class="nilai" min="0" max="100">
+        Bobot: <input type="number" class="bobot" min="0" max="100">
+        <span class="hapus" onclick="this.parentElement.remove()">❌</span>
+    `;
+    btn.parentElement.querySelector(".komponen").appendChild(p);
+}
+
+function hitungNilai(btn){
+    let box = btn.parentElement;
+    let nama = box.querySelectorAll(".nama");
+    let nilai = box.querySelectorAll(".nilai");
+    let bobot = box.querySelectorAll(".bobot");
+    let tbody = box.querySelector("tbody");
+    tbody.innerHTML = "";
+
+    let totalBobot = 0;
+    let nilaiAkhir = 0;
+
+    for(let i=0;i<nilai.length;i++){
+        if(!nama[i].value || nilai[i].value==="" || bobot[i].value===""){
+            alert("Lengkapi semua komponen");
+            return;
+        }
+        totalBobot += Number(bobot[i].value);
+        nilaiAkhir += nilai[i].value * bobot[i].value / 100;
+
+        let r = tbody.insertRow();
+        r.insertCell(0).innerText = nama[i].value;
+        r.insertCell(1).innerText = nilai[i].value;
+        r.insertCell(2).innerText = bobot[i].value;
+    }
+
+    if(totalBobot !== 100){
+        alert("Total bobot harus 100%");
+        return;
+    }
+
+    let sks = Number(box.querySelector(".sks").value);
+    if(!sks){
+        alert("Isi SKS");
+        return;
+    }
+
+    let grade = nilaiAkhir>=85?4:nilaiAkhir>=70?3:nilaiAkhir>=55?2:nilaiAkhir>=40?1:0;
+    box.dataset.sks = sks;
+    box.dataset.ip = grade;
+
+    box.querySelector(".hasil").innerText =
+        `Nilai Akhir: ${nilaiAkhir.toFixed(2)}`;
+
+    hitungIP();
+}
+
+function hitungIP(){
+    let matkul = document.querySelectorAll(".matkul");
+    let totalSKS = 0;
+    let totalIP = 0;
+
+    matkul.forEach(m=>{
+        let sks = Number(m.dataset.sks);
+        let ip = Number(m.dataset.ip);
+        if(sks && ip>=0){
+            totalSKS += sks;
+            totalIP += sks * ip;
+        }
+    });
+
+    document.getElementById("hasilIP").innerText =
+        totalSKS>0 ? `IP: ${(totalIP/totalSKS).toFixed(2)}` : "IP: 0.00";
+}
+</script>
+
+</body>
+</html>

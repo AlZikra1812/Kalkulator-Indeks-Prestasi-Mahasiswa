@@ -1,0 +1,67 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #7a5230, #c19a6b);
+  margin: 0;
+}
+
+.container {
+  width: 1000px;
+  margin: 40px auto;
+  background: #fffaf3;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 15px 30px rgba(0,0,0,.2);
+}
+
+h1, h2, h3 {
+  color: #6b3e1e;
+}
+
+button {
+  background: #8b5a2b;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6b3e1e;
+}
+
+.semester, .matkul {
+  border: 1px solid #d2b48c;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.komponen p {
+  margin: 6px 0;
+}
+
+.hapus {
+  color: red;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th {
+  background: #8b5a2b;
+  color: white;
+  padding: 6px;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+}
